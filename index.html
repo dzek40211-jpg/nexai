@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#050914">
+<title>NEXAI — Искусственный интеллект</title>
+
+<style>
+:root{
+ --bg:#050914;
+ --panel:#0b1428;
+ --card:#0d1a32;
+ --blue:#1677ff;
+ --cyan:#36cfff;
+ --text:#f2f7ff;
+ --muted:#8192ae;
+ --border:#1a2c4b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+}
+button{font:inherit;cursor:pointer}
+.app{min-height:100vh;padding-bottom:82px}
+header{
+ height:68px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 19px;
+ background:#080f1e;
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.logo{
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.logo span{
+ color:var(--cyan);
+ text-shadow:0 0 15px #168cff;
+}
+.online{
+ color:#43d8ff;
+ font-size:11px;
+}
+main{
+ max-width:760px;
+ margin:auto;
+ padding:20px 17px;
+}
+.page{display:none}
+.page.active{display:block}
+.hero{
+ margin-top:27px;
+ padding:25px 20px;
+ border:1px solid #163b69;
+ border-radius:21px;
+ background:linear-gradient(145deg,#10264a,#091326 70%);
+ box-shadow:0 0 35px #0753a51c;
+}
+.hero-label{
+ color:var(--cyan);
+ font-size:10px;
+ letter-spacing:2px;
+ font-weight:bold;
+}
+h1{
+ font-size:29px;
+ margin:13px 0 9px;
+}
+.subtitle{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.6;
+}
+.section-title{
+ font-size:17px;
+ font-weight:bold;
+ margin:27px 0 14px;
+}
+.card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:17px;
+ margin-bottom:12px;
+}
+.card-row{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+.symbol{
+ width:45px;
+ height:45px;
+ border-radius:14px;
+ background:#102b50;
+ color:var(--cyan);
+ display:grid;
+ place-items:center;
+ font-size:23px;
+ border:1px solid #1c4777;
+}
+.card-title{font-weight:bold}
+.muted{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:6px;
+ line-height:1.5;
+}
+.primary{
+ background:linear-gradient(110deg,#1268e8,#168fff);
+ color:white;
+ border:0;
+ border-radius:13px;
+ padding:15px;
+ width:100%;
+ font-weight:bold;
+ box-shadow:0 5px 22px #0875ff35;
+}
+.primary:active{transform:scale(.98)}
+.tools{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:11px;
+}
+.tool{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:16px;
+ min-height:115px;
+}
+.tool-icon{
+ font-size:25px;
+ margin-bottom:13px;
+}
+.tool-name{font-weight:bold;font-size:14px}
+.list-item{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:17px 4px;
+ border-bottom:1px solid var(--border);
+ font-size:14px;
+}
+.arrow{margin-left:auto;color:var(--cyan)}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ height:74px;
+ background:#080f1e;
+ border-top:1px solid var(--border);
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ z-index:10;
+}
+nav button{
+ background:none;
+ border:0;
+ color:#7588a8;
+ font-size:10px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:6px;
+}
+nav button.active{color:var(--cyan)}
+nav b{font-size:21px;font-weight:400}
+input,textarea{
+ width:100%;
+ background:#070e1c;
+ border:1px solid #20385c;
+ border-radius:12px;
+ padding:14px;
+ color:white;
+ outline:none;
+ font:inherit;
+}
+textarea{resize:vertical;min-height:100px}
+footer{
+ text-align:center;
+ color:#536783;
+ font-size:11px;
+ margin:35px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <div class="logo">NEX<span>AI</span></div>
+ <div class="online">● СИСТЕМА</div>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-label">ТВОЙ ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</div>
+  <h1>Добро пожаловать 👋</h1>
+  <div class="subtitle">
+   Я NEXAI — твой персональный ИИ-помощник.
+   Готов помогать, объяснять, анализировать и создавать.
+  </div>
+  <button class="primary" style="margin-top:22px" onclick="openChat()">
+   ✦ Начать общение
+  </button>
+ </div>
+
+ <div class="section-title">Возможности</div>
+ <div class="tools">
+  <div class="tool">
+   <div class="tool-icon">💬</div>
+   <div class="tool-name">Умный чат</div>
+   <div class="muted">Общение и ответы</div>
+  </div>
+  <div class="tool">
+   <div class="tool-icon">📷</div>
+   <div class="tool-name">Анализ фото</div>
+   <div class="muted">Понимание изображений</div>
+  </div>
+  <div class="tool">
+   <div class="tool-icon">📚</div>
+   <div class="tool-name">Учёба</div>
+   <div class="muted">Помощь с заданиями</div>
+  </div>
+  <div class="tool">
+   <div class="tool-icon">🎨</div>
+   <div class="tool-name">Творчество</div>
+   <div class="muted">Идеи и генерация</div>
+  </div>
+ </div>
+
+ <div class="section-title">Последние чаты</div>
+ <div class="card" id="recent">
+  <div class="muted">Здесь появятся твои диалоги.</div>
+ </div>
+</section>
+
+<section class="page" id="chats">
+ <h1>Мои чаты</h1>
+ <div class="subtitle">Все твои разговоры с NEXAI в одном месте.</div>
+ <button class="primary" style="margin-top:22px" onclick="openChat()">＋ Новый чат</button>
+ <div class="section-title">История сообщений</div>
+ <div class="card" id="chatHistory">
+  <div class="muted">История пока пуста.</div>
+ </div>
+</section>
+
+<section class="page" id="chat">
+ <h1>Новый диалог</h1>
+ <div class="subtitle">Общайся с NEXAI.</div>
+ <div class="card" style="margin-top:20px">
+  <div class="card-row">
+   <div class="symbol">✦</div>
+   <div class="card-title">NEXAI</div>
+  </div>
+  <div class="muted">
+   Привет! Я готовлюсь к работе. Скоро здесь появятся настоящие ответы ИИ.
+  </div>
+ </div>
+ <textarea id="message" placeholder="Напиши сообщение..."></textarea>
+ <button class="primary" style="margin-top:12px" onclick="demoMessage()">Отправить →</button>
+ <div class="muted" id="chatNotice"></div>
+</section>
+
+<section class="page" id="toolsPage">
+ <h1>Инструменты</h1>
+ <div class="subtitle">Дополнительные возможности NEXAI.</div>
+ <div class="tools" style="margin-top:23px">
+  <div class="tool"><div class="tool-icon">📷</div><div class="tool-name">Анализ фото</div><div class="muted">Скоро</div></div>
+  <div class="tool"><div class="tool-icon">🎨</div><div class="tool-name">Генерация изображений</div><div class="muted">Скоро</div></div>
+  <div class="tool"><div class="tool-icon">🎬</div><div class="tool-name">Генерация видео</div><div class="muted">Скоро</div></div>
+  <div class="tool"><div class="tool-icon">📄</div><div class="tool-name">Работа с файлами</div><div class="muted">Скоро</div></div>
+ </div>
+</section>
+
+<section class="page" id="profile">
+ <h1>Профиль</h1>
+ <div class="card">
+  <div class="card-row">
+   <div class="symbol">👤</div>
+   <div>
+    <div class="card-title">Пользователь NEXAI</div>
+    <div class="muted">Личный профиль</div>
+   </div>
+  </div>
+ </div>
+ <div class="section-title">Аккаунт</div>
+ <div class="card"><div class="muted">Настройки аккаунта появятся здесь.</div></div>
+</section>
+
+<section class="page" id="settings">
+ <h1>Настройки</h1>
+ <div class="list-item">🛟 <span>Поддержка</span><span class="arrow">›</span></div>
+ <div class="list-item">🔔 <span>Уведомления</span><span class="arrow">›</span></div>
+ <div class="list-item">🌙 <span>Оформление</span><span class="arrow">Синее</span></div>
+ <div class="list-item">ℹ️ <span>О приложении</span><span class="arrow">›</span></div>
+ <div class="section-title">О NEXAI</div>
+ <div class="muted">Версия 0.2.0</div>
+ <div class="muted">Персональный ИИ-помощник.</div>
+</section>
+
+<footer>NEXAI · YOUR AI ASSISTANT</footer>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
+ <button onclick="showPage('chats',this)"><b>▤</b>Чаты</button>
+ <button onclick="showPage('toolsPage',this)"><b>✧</b>Инструменты</button>
+ <button onclick="showPage('profile',this)"><b>♙</b>Профиль</button>
+ <button onclick="showPage('settings',this)"><b>⚙</b>Настройки</button>
+</nav>
+</div>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function openChat(){
+ showPage('chat');
+}
+function demoMessage(){
+ const field=document.getElementById('message');
+ const notice=document.getElementById('chatNotice');
+ if(!field.value.trim()){
+  notice.textContent='Сначала напиши сообщение.';
+  return;
+ }
+ notice.textContent='Интерфейс работает. Настоящий ИИ подключим следующим этапом.';
+}
+</script>
+</body>
+</html>
