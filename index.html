@@ -9,198 +9,158 @@
 
 <style>
 :root{
- --bg:#050914;
- --panel:#0b1428;
- --card:#0d1a32;
- --blue:#1677ff;
- --cyan:#36cfff;
- --text:#f2f7ff;
- --muted:#8192ae;
- --border:#1a2c4b;
+ --bg:#050914;--panel:#0b1428;--card:#0d1a32;
+ --blue:#1677ff;--cyan:#36cfff;--text:#f2f7ff;
+ --muted:#8192ae;--border:#1a2c4b;
 }
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button{font:inherit;cursor:pointer}
 .app{min-height:100vh;padding-bottom:82px}
 header{
- height:68px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 19px;
- background:#080f1e;
- border-bottom:1px solid var(--border);
- position:sticky;
- top:0;
- z-index:5;
+ height:68px;display:flex;align-items:center;justify-content:space-between;
+ padding:0 19px;background:#080f1e;border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:5
 }
-.logo{
- font-size:25px;
- font-weight:900;
- letter-spacing:2px;
-}
-.logo span{
- color:var(--cyan);
- text-shadow:0 0 15px #168cff;
-}
-.online{
- color:#43d8ff;
- font-size:11px;
-}
-main{
- max-width:760px;
- margin:auto;
- padding:20px 17px;
-}
-.page{display:none}
-.page.active{display:block}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan);text-shadow:0 0 15px #168cff}
+.online{color:#43d8ff;font-size:11px}
+main{max-width:760px;margin:auto;padding:20px 17px}
+.page{display:none}.page.active{display:block}
 .hero{
- margin-top:27px;
- padding:25px 20px;
- border:1px solid #163b69;
- border-radius:21px;
- background:linear-gradient(145deg,#10264a,#091326 70%);
- box-shadow:0 0 35px #0753a51c;
+ margin-top:27px;padding:25px 20px;border:1px solid #163b69;
+ border-radius:21px;background:linear-gradient(145deg,#10264a,#091326 70%);
+ box-shadow:0 0 35px #0753a51c
 }
-.hero-label{
- color:var(--cyan);
- font-size:10px;
- letter-spacing:2px;
- font-weight:bold;
-}
-h1{
- font-size:29px;
- margin:13px 0 9px;
-}
-.subtitle{
- color:var(--muted);
- font-size:14px;
- line-height:1.6;
-}
-.section-title{
- font-size:17px;
- font-weight:bold;
- margin:27px 0 14px;
-}
-.card{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:17px;
- padding:17px;
- margin-bottom:12px;
-}
-.card-row{
- display:flex;
- align-items:center;
- gap:13px;
-}
+.hero-label{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:bold}
+h1{font-size:29px;margin:13px 0 9px}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.6}
+.section-title{font-size:17px;font-weight:bold;margin:27px 0 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:17px;margin-bottom:12px}
+.card-row{display:flex;align-items:center;gap:13px}
 .symbol{
- width:45px;
- height:45px;
- border-radius:14px;
- background:#102b50;
- color:var(--cyan);
- display:grid;
- place-items:center;
- font-size:23px;
- border:1px solid #1c4777;
+ width:45px;height:45px;border-radius:14px;background:#102b50;color:var(--cyan);
+ display:grid;place-items:center;font-size:23px;border:1px solid #1c4777;flex-shrink:0
 }
 .card-title{font-weight:bold}
-.muted{
- color:var(--muted);
- font-size:13px;
- margin-top:6px;
- line-height:1.5;
-}
+.muted{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.5}
 .primary{
- background:linear-gradient(110deg,#1268e8,#168fff);
- color:white;
- border:0;
- border-radius:13px;
- padding:15px;
- width:100%;
- font-weight:bold;
- box-shadow:0 5px 22px #0875ff35;
+ background:linear-gradient(110deg,#1268e8,#168fff);color:white;border:0;
+ border-radius:13px;padding:15px;width:100%;font-weight:bold;
+ box-shadow:0 5px 22px #0875ff35
 }
 .primary:active{transform:scale(.98)}
-.tools{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:11px;
+.secondary{
+ background:#102442;color:var(--cyan);border:1px solid #1c4777;
+ border-radius:12px;padding:12px;width:100%;font-weight:bold
 }
-.tool{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:16px;
- padding:16px;
- min-height:115px;
-}
-.tool-icon{
- font-size:25px;
- margin-bottom:13px;
-}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;min-height:115px}
+.tool-icon{font-size:25px;margin-bottom:13px}
 .tool-name{font-weight:bold;font-size:14px}
 .list-item{
- display:flex;
- align-items:center;
- gap:13px;
- padding:17px 4px;
- border-bottom:1px solid var(--border);
- font-size:14px;
+ display:flex;align-items:center;gap:13px;padding:17px 4px;
+ border-bottom:1px solid var(--border);font-size:14px;cursor:pointer
 }
 .arrow{margin-left:auto;color:var(--cyan)}
 nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- height:74px;
- background:#080f1e;
- border-top:1px solid var(--border);
- display:flex;
- justify-content:space-around;
- align-items:center;
- z-index:10;
+ position:fixed;bottom:0;left:0;right:0;height:74px;background:#080f1e;
+ border-top:1px solid var(--border);display:flex;justify-content:space-around;
+ align-items:center;z-index:10
 }
 nav button{
- background:none;
- border:0;
- color:#7588a8;
- font-size:10px;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:6px;
+ background:none;border:0;color:#7588a8;font-size:10px;
+ display:flex;flex-direction:column;align-items:center;gap:6px
 }
 nav button.active{color:var(--cyan)}
 nav b{font-size:21px;font-weight:400}
 input,textarea{
- width:100%;
- background:#070e1c;
- border:1px solid #20385c;
- border-radius:12px;
- padding:14px;
- color:white;
- outline:none;
- font:inherit;
+ width:100%;background:#070e1c;border:1px solid #20385c;
+ border-radius:12px;padding:14px;color:white;outline:none;font:inherit
 }
-textarea{resize:vertical;min-height:100px}
-footer{
- text-align:center;
- color:#536783;
- font-size:11px;
- margin:35px 0;
+textarea{resize:vertical;min-height:75px}
+footer{text-align:center;color:#536783;font-size:11px;margin:35px 0}
+
+/* Авторизация */
+#authScreen{
+ min-height:100vh;display:none;align-items:center;justify-content:center;
+ padding:22px;background:radial-gradient(ellipse at top,#10264a,#050914 65%)
 }
+.auth-box{
+ width:100%;max-width:420px;background:#0b1428;border:1px solid #1a3760;
+ border-radius:22px;padding:25px;box-shadow:0 10px 50px #0008
+}
+.auth-logo{text-align:center;font-size:32px;font-weight:900;letter-spacing:3px;margin:8px 0}
+.auth-logo span{color:var(--cyan)}
+.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:25px}
+.auth-box input{margin-bottom:12px}
+.auth-switch{text-align:center;color:var(--cyan);font-size:13px;margin-top:18px;cursor:pointer}
+.auth-error{color:#ff8585;font-size:13px;line-height:1.5;margin:10px 0}
+.auth-note{color:var(--muted);font-size:11px;line-height:1.5;text-align:center;margin-top:16px}
+.hidden{display:none!important}
+
+/* Чаты */
+.chat-item{
+ padding:15px;background:var(--card);border:1px solid var(--border);
+ border-radius:14px;margin-bottom:10px;cursor:pointer
+}
+.chat-item:active{border-color:var(--cyan)}
+.chat-item-title{font-weight:bold;font-size:14px}
+.chat-item-date{font-size:11px;color:var(--muted);margin-top:6px}
+.chat-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.back-btn{
+ background:#102442;color:var(--cyan);border:1px solid #1c4777;
+ border-radius:10px;padding:10px 14px
+}
+.messages{
+ display:flex;flex-direction:column;gap:10px;
+ min-height:180px;max-height:52vh;overflow-y:auto;padding:5px 0 15px
+}
+.message{
+ max-width:88%;padding:12px 14px;border-radius:15px;
+ font-size:14px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap
+}
+.message.user{align-self:flex-end;background:#1257a9;border-bottom-right-radius:4px}
+.message.ai{align-self:flex-start;background:#102442;border:1px solid #1c4777;border-bottom-left-radius:4px}
+.message-time{font-size:10px;color:#a6bad6;margin-top:5px}
+.send-row{display:flex;gap:8px;align-items:flex-end}
+.send-row textarea{min-height:48px;max-height:120px;flex:1}
+.send-btn{
+ background:linear-gradient(110deg,#1268e8,#168fff);color:white;
+ border:0;border-radius:12px;padding:15px 17px
+}
+.notice{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.danger{color:#ff8585}
 </style>
 </head>
 
 <body>
-<div class="app">
+
+<!-- Вход и регистрация -->
+<div id="authScreen">
+ <div class="auth-box">
+  <div class="auth-logo">NEX<span>AI</span></div>
+  <div class="auth-sub">Твой персональный ИИ-помощник</div>
+
+  <h2 id="authTitle">Вход в аккаунт</h2>
+  <div id="authDescription" class="muted">Войди, чтобы продолжить работу с NEXAI.</div>
+
+  <div id="nameWrap" class="hidden">
+   <input id="authName" placeholder="Твоё имя" maxlength="40">
+  </div>
+  <input id="authEmail" type="email" placeholder="Электронная почта" autocomplete="email">
+  <input id="authPassword" type="password" placeholder="Пароль" autocomplete="current-password">
+
+  <button class="primary" id="authSubmit" onclick="submitAuth()">Войти</button>
+  <div id="authError" class="auth-error"></div>
+
+  <div class="auth-switch" id="authSwitch" onclick="toggleAuthMode()">Нет аккаунта? Зарегистрироваться</div>
+  <div class="auth-switch" id="resetPassword" onclick="resetPassword()">Забыли пароль?</div>
+  <div class="auth-note">Ваши чаты и профиль сохраняются в вашем аккаунте.</div>
+ </div>
+</div>
+
+<div class="app hidden" id="app">
 
 <header>
  <div class="logo">NEX<span>AI</span></div>
@@ -213,80 +173,56 @@ footer{
  <div class="hero">
   <div class="hero-label">ТВОЙ ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</div>
   <h1>Добро пожаловать 👋</h1>
-  <div class="subtitle">
-   Я NEXAI — твой персональный ИИ-помощник.
-   Готов помогать, объяснять, анализировать и создавать.
-  </div>
-  <button class="primary" style="margin-top:22px" onclick="openChat()">
-   ✦ Начать общение
-  </button>
+  <div class="subtitle">Я NEXAI — твой персональный ИИ-помощник. Готов помогать, объяснять, анализировать и создавать.</div>
+  <button class="primary" style="margin-top:22px" onclick="createChat()">✦ Начать общение</button>
  </div>
 
  <div class="section-title">Возможности</div>
  <div class="tools">
-  <div class="tool">
-   <div class="tool-icon">💬</div>
-   <div class="tool-name">Умный чат</div>
-   <div class="muted">Общение и ответы</div>
-  </div>
-  <div class="tool">
-   <div class="tool-icon">📷</div>
-   <div class="tool-name">Анализ фото</div>
-   <div class="muted">Понимание изображений</div>
-  </div>
-  <div class="tool">
-   <div class="tool-icon">📚</div>
-   <div class="tool-name">Учёба</div>
-   <div class="muted">Помощь с заданиями</div>
-  </div>
-  <div class="tool">
-   <div class="tool-icon">🎨</div>
-   <div class="tool-name">Творчество</div>
-   <div class="muted">Идеи и генерация</div>
-  </div>
+  <div class="tool"><div class="tool-icon">💬</div><div class="tool-name">Умный чат</div><div class="muted">Общение и ответы</div></div>
+  <div class="tool"><div class="tool-icon">📷</div><div class="tool-name">Анализ фото</div><div class="muted">В разработке</div></div>
+  <div class="tool"><div class="tool-icon">📚</div><div class="tool-name">Учёба</div><div class="muted">Помощь с заданиями</div></div>
+  <div class="tool"><div class="tool-icon">🎨</div><div class="tool-name">Творчество</div><div class="muted">Идеи и генерация</div></div>
  </div>
 
  <div class="section-title">Последние чаты</div>
- <div class="card" id="recent">
-  <div class="muted">Здесь появятся твои диалоги.</div>
- </div>
+ <div id="recentChats" class="card"><div class="muted">Здесь появятся твои диалоги.</div></div>
 </section>
 
 <section class="page" id="chats">
  <h1>Мои чаты</h1>
- <div class="subtitle">Все твои разговоры с NEXAI в одном месте.</div>
- <button class="primary" style="margin-top:22px" onclick="openChat()">＋ Новый чат</button>
+ <div class="subtitle">Твои разговоры с NEXAI в одном месте.</div>
+ <button class="primary" style="margin-top:22px" onclick="createChat()">＋ Новый чат</button>
  <div class="section-title">История сообщений</div>
- <div class="card" id="chatHistory">
-  <div class="muted">История пока пуста.</div>
- </div>
+ <div id="chatHistory"><div class="card muted">Загрузка...</div></div>
 </section>
 
 <section class="page" id="chat">
- <h1>Новый диалог</h1>
- <div class="subtitle">Общайся с NEXAI.</div>
- <div class="card" style="margin-top:20px">
-  <div class="card-row">
-   <div class="symbol">✦</div>
-   <div class="card-title">NEXAI</div>
-  </div>
-  <div class="muted">
-   Привет! Я готовлюсь к работе. Скоро здесь появятся настоящие ответы ИИ.
+ <div class="chat-top">
+  <button class="back-btn" onclick="showPage('chats')">← Назад</button>
+  <div>
+   <div class="card-title" id="currentChatTitle">Новый диалог</div>
+   <div class="muted" style="margin:3px 0 0">NEXAI</div>
   </div>
  </div>
- <textarea id="message" placeholder="Напиши сообщение..."></textarea>
- <button class="primary" style="margin-top:12px" onclick="demoMessage()">Отправить →</button>
- <div class="muted" id="chatNotice"></div>
+ <div class="messages" id="messages">
+  <div class="message ai">Привет! Это твой новый диалог. Напиши сообщение, чтобы сохранить его в истории.</div>
+ </div>
+ <div class="send-row">
+  <textarea id="message" placeholder="Напиши сообщение..." rows="1"></textarea>
+  <button class="send-btn" onclick="sendMessage()">➤</button>
+ </div>
+ <div class="notice" id="chatNotice">Переписка автоматически сохраняется в твоём аккаунте.</div>
 </section>
 
 <section class="page" id="toolsPage">
  <h1>Инструменты</h1>
  <div class="subtitle">Дополнительные возможности NEXAI.</div>
  <div class="tools" style="margin-top:23px">
-  <div class="tool"><div class="tool-icon">📷</div><div class="tool-name">Анализ фото</div><div class="muted">Скоро</div></div>
-  <div class="tool"><div class="tool-icon">🎨</div><div class="tool-name">Генерация изображений</div><div class="muted">Скоро</div></div>
-  <div class="tool"><div class="tool-icon">🎬</div><div class="tool-name">Генерация видео</div><div class="muted">Скоро</div></div>
-  <div class="tool"><div class="tool-icon">📄</div><div class="tool-name">Работа с файлами</div><div class="muted">Скоро</div></div>
+  <div class="tool"><div class="tool-icon">📷</div><div class="tool-name">Анализ фото</div><div class="muted">В разработке</div></div>
+  <div class="tool"><div class="tool-icon">🎨</div><div class="tool-name">Генерация изображений</div><div class="muted">В разработке</div></div>
+  <div class="tool"><div class="tool-icon">🎬</div><div class="tool-name">Генерация видео</div><div class="muted">В разработке</div></div>
+  <div class="tool"><div class="tool-icon">📄</div><div class="tool-name">Работа с файлами</div><div class="muted">В разработке</div></div>
  </div>
 </section>
 
@@ -295,25 +231,27 @@ footer{
  <div class="card">
   <div class="card-row">
    <div class="symbol">👤</div>
-   <div>
-    <div class="card-title">Пользователь NEXAI</div>
-    <div class="muted">Личный профиль</div>
+   <div style="min-width:0">
+    <div class="card-title" id="profileName">Пользователь NEXAI</div>
+    <div class="muted" id="profileEmail" style="overflow-wrap:anywhere"></div>
    </div>
   </div>
  </div>
  <div class="section-title">Аккаунт</div>
- <div class="card"><div class="muted">Настройки аккаунта появятся здесь.</div></div>
+ <div class="card"><div class="muted">Твой личный аккаунт NEXAI.</div></div>
+ <button class="secondary" onclick="logout()">Выйти из аккаунта</button>
 </section>
 
 <section class="page" id="settings">
  <h1>Настройки</h1>
- <div class="list-item">🛟 <span>Поддержка</span><span class="arrow">›</span></div>
- <div class="list-item">🔔 <span>Уведомления</span><span class="arrow">›</span></div>
- <div class="list-item">🌙 <span>Оформление</span><span class="arrow">Синее</span></div>
- <div class="list-item">ℹ️ <span>О приложении</span><span class="arrow">›</span></div>
+ <div class="list-item" onclick="showSupportInfo()">🛟 <span>Поддержка</span><span class="arrow">›</span></div>
+ <div class="list-item" onclick="showNotice('Настройки уведомлений появятся позже.')">🔔 <span>Уведомления</span><span class="arrow">›</span></div>
+ <div class="list-item" onclick="showNotice('Сейчас используется синее оформление.')">🌙 <span>Оформление</span><span class="arrow">Синее</span></div>
+ <div class="list-item" onclick="showNotice('NEXAI — персональный ИИ-помощник.')">ℹ️ <span>О приложении</span><span class="arrow">›</span></div>
  <div class="section-title">О NEXAI</div>
- <div class="muted">Версия 0.2.0</div>
+ <div class="muted">Версия 1.0.0</div>
  <div class="muted">Персональный ИИ-помощник.</div>
+ <div class="notice" id="settingsNotice"></div>
 </section>
 
 <footer>NEXAI · YOUR AI ASSISTANT</footer>
@@ -328,25 +266,368 @@ footer{
 </nav>
 </div>
 
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
 <script>
+const firebaseConfig = {
+ apiKey: "AIzaSyDt6tlSfwiVPVq5gty8FPW50ulaBLMm3OE",
+ authDomain: "nexai-f78b2.firebaseapp.com",
+ databaseURL: "https://nexai-f78b2-default-rtdb.firebaseio.com",
+ projectId: "nexai-f78b2",
+ storageBucket: "nexai-f78b2.firebasestorage.app",
+ messagingSenderId: "287485309315",
+ appId: "1:287485309315:web:8922d38a2b4de04eed86b6",
+ measurementId: "G-3EBRQNTJW6"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+
+let currentUser = null;
+let authMode = "login";
+let activeChatId = null;
+let chatsListener = null;
+let messagesListener = null;
+let chatsCache = {};
+
+const serverTime = firebase.database.ServerValue.TIMESTAMP;
+
+if (window.Telegram && window.Telegram.WebApp) {
+ window.Telegram.WebApp.ready();
+ window.Telegram.WebApp.expand();
+}
+
 function showPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  if(btn)btn.classList.add('active');
 }
-function openChat(){
- showPage('chat');
+
+function toggleAuthMode(){
+ authMode = authMode === "login" ? "register" : "login";
+ document.getElementById("authTitle").textContent =
+  authMode === "login" ? "Вход в аккаунт" : "Регистрация";
+ document.getElementById("authSubmit").textContent =
+  authMode === "login" ? "Войти" : "Создать аккаунт";
+ document.getElementById("authSwitch").textContent =
+  authMode === "login" ? "Нет аккаунта? Зарегистрироваться" : "Уже есть аккаунт? Войти";
+ document.getElementById("authDescription").textContent =
+  authMode === "login" ? "Войди, чтобы продолжить работу с NEXAI." : "Создай аккаунт NEXAI.";
+ document.getElementById("nameWrap").classList.toggle("hidden",authMode !== "register");
+ document.getElementById("resetPassword").classList.toggle("hidden",authMode !== "login");
+ document.getElementById("authPassword").autocomplete =
+  authMode === "login" ? "current-password" : "new-password";
+ document.getElementById("authError").textContent = "";
 }
-function demoMessage(){
- const field=document.getElementById('message');
- const notice=document.getElementById('chatNotice');
- if(!field.value.trim()){
-  notice.textContent='Сначала напиши сообщение.';
+
+async function submitAuth(){
+ const email = document.getElementById("authEmail").value.trim();
+ const password = document.getElementById("authPassword").value;
+ const name = document.getElementById("authName").value.trim();
+ const error = document.getElementById("authError");
+ const btn = document.getElementById("authSubmit");
+
+ error.textContent = "";
+ if(!email || !password){
+  error.textContent = "Заполни электронную почту и пароль.";
   return;
  }
- notice.textContent='Интерфейс работает. Настоящий ИИ подключим следующим этапом.';
+ if(password.length < 6){
+  error.textContent = "Пароль должен содержать не менее 6 символов.";
+  return;
+ }
+ if(authMode === "register" && !name){
+  error.textContent = "Введи своё имя.";
+  return;
+ }
+
+ btn.disabled = true;
+ btn.textContent = "Подожди...";
+
+ try{
+  if(authMode === "register"){
+   const result = await auth.createUserWithEmailAndPassword(email,password);
+   await result.user.updateProfile({displayName:name});
+   await db.ref("users/" + result.user.uid + "/profile").set({
+    name:name,
+    email:email,
+    createdAt:serverTime
+   });
+  }else{
+   await auth.signInWithEmailAndPassword(email,password);
+  }
+ }catch(e){
+  error.textContent = authErrorText(e.code);
+ }finally{
+  btn.disabled = false;
+  btn.textContent = authMode === "login" ? "Войти" : "Создать аккаунт";
+ }
 }
+
+async function resetPassword(){
+ const email = document.getElementById("authEmail").value.trim();
+ const error = document.getElementById("authError");
+ if(!email){
+  error.textContent = "Сначала введи свою почту.";
+  return;
+ }
+ try{
+  await auth.sendPasswordResetEmail(email);
+  error.textContent = "Письмо для восстановления пароля отправлено на почту.";
+ }catch(e){
+  error.textContent = authErrorText(e.code);
+ }
+}
+
+function authErrorText(code){
+ const errors = {
+  "auth/email-already-in-use":"Эта почта уже зарегистрирована.",
+  "auth/invalid-email":"Неверный формат электронной почты.",
+  "auth/weak-password":"Пароль слишком простой.",
+  "auth/user-not-found":"Аккаунт с такой почтой не найден.",
+  "auth/wrong-password":"Неверный пароль.",
+  "auth/invalid-credential":"Неверная почта или пароль.",
+  "auth/too-many-requests":"Слишком много попыток. Попробуй позже.",
+  "auth/network-request-failed":"Проверь подключение к интернету.",
+  "auth/operation-not-allowed":"В Firebase не включён вход по почте и паролю."
+ };
+ return errors[code] || ("Не удалось выполнить действие. Код: " + code);
+}
+
+auth.onAuthStateChanged(async user=>{
+ currentUser = user;
+ if(!user){
+  cleanupListeners();
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("authScreen").style.display = "flex";
+  return;
+ }
+
+ document.getElementById("authScreen").style.display = "none";
+ document.getElementById("app").classList.remove("hidden");
+
+ const name = user.displayName || "Пользователь NEXAI";
+ document.getElementById("profileName").textContent = name;
+ document.getElementById("profileEmail").textContent = user.email || "";
+
+ try{
+  await db.ref("users/" + user.uid + "/profile").update({
+   name:name,
+   email:user.email || ""
+  });
+ }catch(e){
+  console.error("Profile error:",e);
+ }
+
+ listenChats();
+});
+
+function cleanupListeners(){
+ if(chatsListener && currentUser){
+  db.ref("users/" + currentUser.uid + "/chats").off("value",chatsListener);
+ }
+ if(messagesListener && currentUser && activeChatId){
+  db.ref("users/" + currentUser.uid + "/chats/" + activeChatId + "/messages").off("value",messagesListener);
+ }
+ chatsListener = null;
+ messagesListener = null;
+ activeChatId = null;
+ chatsCache = {};
+}
+
+function listenChats(){
+ if(!currentUser)return;
+ const ref = db.ref("users/" + currentUser.uid + "/chats");
+ if(chatsListener)ref.off("value",chatsListener);
+
+ chatsListener = snapshot=>{
+  chatsCache = snapshot.val() || {};
+  renderChats();
+ };
+ ref.on("value",chatsListener,error=>{
+  showNotice("Не удалось загрузить чаты: " + error.message);
+ });
+}
+
+function renderChats(){
+ const entries = Object.entries(chatsCache).sort((a,b)=>
+  (b[1].updatedAt || 0) - (a[1].updatedAt || 0)
+ );
+ const history = document.getElementById("chatHistory");
+ const recent = document.getElementById("recentChats");
+
+ if(!entries.length){
+  history.innerHTML = '<div class="card muted">История пока пуста. Создай свой первый чат!</div>';
+  recent.innerHTML = '<div class="muted">Здесь появятся твои диалоги.</div>';
+  return;
+ }
+
+ history.innerHTML = "";
+ recent.innerHTML = "";
+
+ entries.forEach(([id,chat],index)=>{
+  const item = document.createElement("div");
+  item.className = "chat-item";
+  const title = document.createElement("div");
+  title.className = "chat-item-title";
+  title.textContent = chat.title || "Новый диалог";
+  const date = document.createElement("div");
+  date.className = "chat-item-date";
+  date.textContent = formatDate(chat.updatedAt);
+  item.append(title,date);
+  item.onclick = ()=>openExistingChat(id);
+  history.appendChild(item);
+
+  if(index < 3){
+   const small = item.cloneNode(true);
+   small.onclick = ()=>openExistingChat(id);
+   recent.appendChild(small);
+  }
+ });
+}
+
+function formatDate(timestamp){
+ if(!timestamp)return "Только что";
+ return new Date(timestamp).toLocaleString("ru-RU",{
+  day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"
+ });
+}
+
+async function createChat(){
+ if(!currentUser)return;
+ try{
+  const ref = db.ref("users/" + currentUser.uid + "/chats").push();
+  await ref.set({
+   title:"Новый диалог",
+   createdAt:serverTime,
+   updatedAt:serverTime,
+   messages:{}
+  });
+  openExistingChat(ref.key);
+ }catch(e){
+  showNotice("Не удалось создать чат: " + e.message);
+ }
+}
+
+function openExistingChat(id){
+ if(!currentUser)return;
+
+ if(messagesListener && activeChatId){
+  db.ref("users/" + currentUser.uid + "/chats/" + activeChatId + "/messages").off("value",messagesListener);
+ }
+
+ activeChatId = id;
+ const chat = chatsCache[id] || {};
+ document.getElementById("currentChatTitle").textContent = chat.title || "Новый диалог";
+ document.getElementById("messages").innerHTML = "";
+ document.getElementById("chatNotice").textContent = "Переписка автоматически сохраняется в твоём аккаунте.";
+
+ showPage("chat");
+
+ const ref = db.ref("users/" + currentUser.uid + "/chats/" + id + "/messages");
+ messagesListener = snapshot=>{
+  renderMessages(snapshot.val() || {});
+ };
+ ref.on("value",messagesListener,error=>{
+  document.getElementById("chatNotice").textContent = "Ошибка загрузки сообщений: " + error.message;
+ });
+}
+
+function renderMessages(data){
+ const container = document.getElementById("messages");
+ container.innerHTML = "";
+ const entries = Object.values(data).sort((a,b)=>(a.createdAt || 0)-(b.createdAt || 0));
+
+ if(!entries.length){
+  const welcome = document.createElement("div");
+  welcome.className = "message ai";
+  welcome.textContent = "Привет! Это твой новый диалог. Напиши сообщение, чтобы сохранить его в истории.";
+  container.appendChild(welcome);
+  return;
+ }
+
+ entries.forEach(msg=>{
+  const bubble = document.createElement("div");
+  bubble.className = "message " + (msg.sender === "user" ? "user" : "ai");
+  bubble.textContent = msg.text || "";
+  const time = document.createElement("div");
+  time.className = "message-time";
+  time.textContent = formatDate(msg.createdAt);
+  bubble.appendChild(time);
+  container.appendChild(bubble);
+ });
+ container.scrollTop = container.scrollHeight;
+}
+
+async function sendMessage(){
+ if(!currentUser || !activeChatId)return;
+
+ const field = document.getElementById("message");
+ const text = field.value.trim();
+ const notice = document.getElementById("chatNotice");
+ if(!text)return;
+
+ field.value = "";
+ notice.textContent = "Сохраняю сообщение...";
+
+ const chatRef = db.ref("users/" + currentUser.uid + "/chats/" + activeChatId);
+ try{
+  const messagesRef = chatRef.child("messages");
+  await messagesRef.push({
+   sender:"user",
+   text:text,
+   createdAt:serverTime
+  });
+
+  const chat = chatsCache[activeChatId] || {};
+  const title = chat.title === "Новый диалог" || !chat.title
+   ? text.slice(0,40)
+   : chat.title;
+
+  await chatRef.update({
+   title:title,
+   updatedAt:serverTime
+  });
+
+  document.getElementById("currentChatTitle").textContent = title;
+  notice.textContent = "Сообщение сохранено. Подключение настоящих ответов ИИ — следующий этап.";
+ }catch(e){
+  field.value = text;
+  notice.textContent = "Не удалось сохранить сообщение: " + e.message;
+ }
+}
+
+function showSupportInfo(){
+ showNotice("Раздел поддержки NEXAI готовится. Скоро здесь можно будет создавать обращения и получать ответы.");
+}
+
+function showNotice(text){
+ const target = document.getElementById("settingsNotice");
+ if(target)target.textContent = text;
+}
+
+async function logout(){
+ if(!confirm("Выйти из аккаунта NEXAI?"))return;
+ try{
+  cleanupListeners();
+  await auth.signOut();
+ }catch(e){
+  alert("Не удалось выйти: " + e.message);
+ }
+}
+
+document.getElementById("message").addEventListener("keydown",function(e){
+ if(e.key === "Enter" && !e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
+});
 </script>
+
 </body>
 </html>
