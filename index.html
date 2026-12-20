@@ -148,14 +148,26 @@ footer{text-align:center;color:#536783;font-size:11px;margin:35px 0}
   <div id="nameWrap" class="hidden">
    <input id="authName" placeholder="Твоё имя" maxlength="40">
   </div>
+
   <input id="authEmail" type="email" placeholder="Электронная почта" autocomplete="email">
   <input id="authPassword" type="password" placeholder="Пароль" autocomplete="current-password">
 
   <button class="primary" id="authSubmit" onclick="submitAuth()">Войти</button>
+
+  <button class="secondary" id="registerButton" style="margin-top:12px" onclick="toggleAuthMode()">
+   Зарегистрироваться
+  </button>
+
   <div id="authError" class="auth-error"></div>
 
-  <div class="auth-switch" id="authSwitch" onclick="toggleAuthMode()">Нет аккаунта? Зарегистрироваться</div>
-  <div class="auth-switch" id="resetPassword" onclick="resetPassword()">Забыли пароль?</div>
+  <div class="auth-switch hidden" id="authSwitch" onclick="toggleAuthMode()">
+   Уже есть аккаунт? Войти
+  </div>
+
+  <div class="auth-switch" id="resetPassword" onclick="resetPassword()">
+   Забыли пароль?
+  </div>
+
   <div class="auth-note">Ваши чаты и профиль сохраняются в вашем аккаунте.</div>
  </div>
 </div>
@@ -308,20 +320,35 @@ function showPage(id,btn){
  if(btn)btn.classList.add('active');
 }
 
+/* Переключение между входом и регистрацией */
 function toggleAuthMode(){
  authMode = authMode === "login" ? "register" : "login";
+
  document.getElementById("authTitle").textContent =
   authMode === "login" ? "Вход в аккаунт" : "Регистрация";
+
  document.getElementById("authSubmit").textContent =
   authMode === "login" ? "Войти" : "Создать аккаунт";
+
+ document.getElementById("registerButton").classList.toggle("hidden",authMode === "register");
+
+ document.getElementById("authSwitch").classList.toggle("hidden",authMode === "login");
+
  document.getElementById("authSwitch").textContent =
-  authMode === "login" ? "Нет аккаунта? Зарегистрироваться" : "Уже есть аккаунт? Войти";
+  "Уже есть аккаунт? Войти";
+
  document.getElementById("authDescription").textContent =
-  authMode === "login" ? "Войди, чтобы продолжить работу с NEXAI." : "Создай аккаунт NEXAI.";
+  authMode === "login"
+   ? "Войди, чтобы продолжить работу с NEXAI."
+   : "Создай свой аккаунт NEXAI.";
+
  document.getElementById("nameWrap").classList.toggle("hidden",authMode !== "register");
+
  document.getElementById("resetPassword").classList.toggle("hidden",authMode !== "login");
+
  document.getElementById("authPassword").autocomplete =
   authMode === "login" ? "current-password" : "new-password";
+
  document.getElementById("authError").textContent = "";
 }
 
@@ -333,14 +360,17 @@ async function submitAuth(){
  const btn = document.getElementById("authSubmit");
 
  error.textContent = "";
+
  if(!email || !password){
   error.textContent = "Заполни электронную почту и пароль.";
   return;
  }
+
  if(password.length < 6){
   error.textContent = "Пароль должен содержать не менее 6 символов.";
   return;
  }
+
  if(authMode === "register" && !name){
   error.textContent = "Введи своё имя.";
   return;
@@ -352,7 +382,9 @@ async function submitAuth(){
  try{
   if(authMode === "register"){
    const result = await auth.createUserWithEmailAndPassword(email,password);
+
    await result.user.updateProfile({displayName:name});
+
    await db.ref("users/" + result.user.uid + "/profile").set({
     name:name,
     email:email,
@@ -372,10 +404,12 @@ async function submitAuth(){
 async function resetPassword(){
  const email = document.getElementById("authEmail").value.trim();
  const error = document.getElementById("authError");
+
  if(!email){
   error.textContent = "Сначала введи свою почту.";
   return;
  }
+
  try{
   await auth.sendPasswordResetEmail(email);
   error.textContent = "Письмо для восстановления пароля отправлено на почту.";
@@ -396,11 +430,13 @@ function authErrorText(code){
   "auth/network-request-failed":"Проверь подключение к интернету.",
   "auth/operation-not-allowed":"В Firebase не включён вход по почте и паролю."
  };
+
  return errors[code] || ("Не удалось выполнить действие. Код: " + code);
 }
 
 auth.onAuthStateChanged(async user=>{
  currentUser = user;
+
  if(!user){
   cleanupListeners();
   document.getElementById("app").classList.add("hidden");
@@ -412,6 +448,7 @@ auth.onAuthStateChanged(async user=>{
  document.getElementById("app").classList.remove("hidden");
 
  const name = user.displayName || "Пользователь NEXAI";
+
  document.getElementById("profileName").textContent = name;
  document.getElementById("profileEmail").textContent = user.email || "";
 
@@ -431,9 +468,11 @@ function cleanupListeners(){
  if(chatsListener && currentUser){
   db.ref("users/" + currentUser.uid + "/chats").off("value",chatsListener);
  }
+
  if(messagesListener && currentUser && activeChatId){
   db.ref("users/" + currentUser.uid + "/chats/" + activeChatId + "/messages").off("value",messagesListener);
  }
+
  chatsListener = null;
  messagesListener = null;
  activeChatId = null;
@@ -442,13 +481,16 @@ function cleanupListeners(){
 
 function listenChats(){
  if(!currentUser)return;
+
  const ref = db.ref("users/" + currentUser.uid + "/chats");
+
  if(chatsListener)ref.off("value",chatsListener);
 
  chatsListener = snapshot=>{
   chatsCache = snapshot.val() || {};
   renderChats();
  };
+
  ref.on("value",chatsListener,error=>{
   showNotice("Не удалось загрузить чаты: " + error.message);
  });
@@ -458,6 +500,7 @@ function renderChats(){
  const entries = Object.entries(chatsCache).sort((a,b)=>
   (b[1].updatedAt || 0) - (a[1].updatedAt || 0)
  );
+
  const history = document.getElementById("chatHistory");
  const recent = document.getElementById("recentChats");
 
@@ -473,12 +516,15 @@ function renderChats(){
  entries.forEach(([id,chat],index)=>{
   const item = document.createElement("div");
   item.className = "chat-item";
+
   const title = document.createElement("div");
   title.className = "chat-item-title";
   title.textContent = chat.title || "Новый диалог";
+
   const date = document.createElement("div");
   date.className = "chat-item-date";
   date.textContent = formatDate(chat.updatedAt);
+
   item.append(title,date);
   item.onclick = ()=>openExistingChat(id);
   history.appendChild(item);
@@ -493,21 +539,28 @@ function renderChats(){
 
 function formatDate(timestamp){
  if(!timestamp)return "Только что";
+
  return new Date(timestamp).toLocaleString("ru-RU",{
-  day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"
+  day:"2-digit",
+  month:"2-digit",
+  hour:"2-digit",
+  minute:"2-digit"
  });
 }
 
 async function createChat(){
  if(!currentUser)return;
+
  try{
   const ref = db.ref("users/" + currentUser.uid + "/chats").push();
+
   await ref.set({
    title:"Новый диалог",
    createdAt:serverTime,
    updatedAt:serverTime,
    messages:{}
   });
+
   openExistingChat(ref.key);
  }catch(e){
   showNotice("Не удалось создать чат: " + e.message);
@@ -522,7 +575,9 @@ function openExistingChat(id){
  }
 
  activeChatId = id;
+
  const chat = chatsCache[id] || {};
+
  document.getElementById("currentChatTitle").textContent = chat.title || "Новый диалог";
  document.getElementById("messages").innerHTML = "";
  document.getElementById("chatNotice").textContent = "Переписка автоматически сохраняется в твоём аккаунте.";
@@ -530,9 +585,11 @@ function openExistingChat(id){
  showPage("chat");
 
  const ref = db.ref("users/" + currentUser.uid + "/chats/" + id + "/messages");
+
  messagesListener = snapshot=>{
   renderMessages(snapshot.val() || {});
  };
+
  ref.on("value",messagesListener,error=>{
   document.getElementById("chatNotice").textContent = "Ошибка загрузки сообщений: " + error.message;
  });
@@ -540,8 +597,12 @@ function openExistingChat(id){
 
 function renderMessages(data){
  const container = document.getElementById("messages");
+
  container.innerHTML = "";
- const entries = Object.values(data).sort((a,b)=>(a.createdAt || 0)-(b.createdAt || 0));
+
+ const entries = Object.values(data).sort((a,b)=>
+  (a.createdAt || 0)-(b.createdAt || 0)
+ );
 
  if(!entries.length){
   const welcome = document.createElement("div");
@@ -555,12 +616,15 @@ function renderMessages(data){
   const bubble = document.createElement("div");
   bubble.className = "message " + (msg.sender === "user" ? "user" : "ai");
   bubble.textContent = msg.text || "";
+
   const time = document.createElement("div");
   time.className = "message-time";
   time.textContent = formatDate(msg.createdAt);
+
   bubble.appendChild(time);
   container.appendChild(bubble);
  });
+
  container.scrollTop = container.scrollHeight;
 }
 
@@ -570,14 +634,17 @@ async function sendMessage(){
  const field = document.getElementById("message");
  const text = field.value.trim();
  const notice = document.getElementById("chatNotice");
+
  if(!text)return;
 
  field.value = "";
  notice.textContent = "Сохраняю сообщение...";
 
  const chatRef = db.ref("users/" + currentUser.uid + "/chats/" + activeChatId);
+
  try{
   const messagesRef = chatRef.child("messages");
+
   await messagesRef.push({
    sender:"user",
    text:text,
@@ -585,6 +652,7 @@ async function sendMessage(){
   });
 
   const chat = chatsCache[activeChatId] || {};
+
   const title = chat.title === "Новый диалог" || !chat.title
    ? text.slice(0,40)
    : chat.title;
@@ -595,6 +663,7 @@ async function sendMessage(){
   });
 
   document.getElementById("currentChatTitle").textContent = title;
+
   notice.textContent = "Сообщение сохранено. Подключение настоящих ответов ИИ — следующий этап.";
  }catch(e){
   field.value = text;
@@ -613,6 +682,7 @@ function showNotice(text){
 
 async function logout(){
  if(!confirm("Выйти из аккаунта NEXAI?"))return;
+
  try{
   cleanupListeners();
   await auth.signOut();
