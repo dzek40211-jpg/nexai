@@ -256,13 +256,13 @@ footer{text-align:center;color:#536783;font-size:11px;margin:35px 0}
  border-radius:12px;
  padding:15px 17px;
 }
+.send-btn:disabled{opacity:.5;cursor:wait}
 .notice{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
 </style>
 </head>
 
 <body>
 
-<!-- Авторизация через Telegram -->
 <div id="authScreen">
  <div class="auth-box">
   <div class="auth-logo">NEX<span>AI</span></div>
@@ -360,7 +360,7 @@ footer{text-align:center;color:#536783;font-size:11px;margin:35px 0}
 
  <div class="send-row">
   <textarea id="message" placeholder="Напиши сообщение..." rows="1"></textarea>
-  <button class="send-btn" onclick="sendMessage()">➤</button>
+  <button class="send-btn" id="sendButton" onclick="sendMessage()">➤</button>
  </div>
  <div class="notice" id="chatNotice">
   Переписка автоматически сохраняется в твоём аккаунте.
@@ -427,7 +427,7 @@ footer{text-align:center;color:#536783;font-size:11px;margin:35px 0}
   ℹ️ <span>О приложении</span><span class="arrow">›</span>
  </div>
  <div class="section-title">О NEXAI</div>
- <div class="muted">Версия 1.1.0</div>
+ <div class="muted">Версия 1.2.0</div>
  <div class="muted">Персональный ИИ-помощник.</div>
  <div class="notice" id="settingsNotice"></div>
 </section>
@@ -444,7 +444,6 @@ footer{text-align:center;color:#536783;font-size:11px;margin:35px 0}
 </nav>
 </div>
 
-<!-- Библиотеки -->
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -453,7 +452,7 @@ footer{text-align:center;color:#536783;font-size:11px;margin:35px 0}
 <script>
 "use strict";
 
-/* Настройки NEXAI */
+/* НАСТРОЙКИ */
 const firebaseConfig = {
  apiKey: "AIzaSyDt6tlSfwiVPVq5gty8FPW50ulaBLMm3OE",
  authDomain: "nexai-f78b2.firebaseapp.com",
@@ -481,8 +480,9 @@ let chatsListener = null;
 let messagesListener = null;
 let chatsCache = {};
 let loginStarted = false;
+let sendingMessage = false;
 
-/* Навигация */
+/* НАВИГАЦИЯ */
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
@@ -512,7 +512,7 @@ function showAuthError(message){
  document.getElementById("retryButton").classList.remove("hidden");
 }
 
-/* Вход через Telegram */
+/* TELEGRAM АВТОРИЗАЦИЯ */
 async function startTelegramLogin(){
  if(loginStarted)return;
  loginStarted = true;
@@ -545,7 +545,6 @@ async function startTelegramLogin(){
 
   telegramUser = result.user;
 
-  // Старый сеанс email не используется.
   if(auth.currentUser){
    await auth.signOut();
   }
@@ -562,7 +561,7 @@ async function startTelegramLogin(){
  }
 }
 
-/* Состояние Firebase */
+/* СОСТОЯНИЕ FIREBASE */
 auth.onAuthStateChanged(async user=>{
  currentUser = user;
 
@@ -600,7 +599,7 @@ auth.onAuthStateChanged(async user=>{
  listenChats();
 });
 
-/* Очистка слушателей */
+/* ОЧИСТКА СЛУШАТЕЛЕЙ */
 function cleanupListeners(){
  if(chatsListener && currentUser){
   db.ref("users/" + currentUser.uid + "/chats").off("value",chatsListener);
@@ -617,7 +616,7 @@ function cleanupListeners(){
  chatsCache = {};
 }
 
-/* Загрузка чатов */
+/* ЗАГРУЗКА ЧАТОВ */
 function listenChats(){
  if(!currentUser)return;
 
@@ -655,8 +654,7 @@ function renderChats(){
  recent.innerHTML = "";
 
  entries.forEach(([id,chat],index)=>{
-  const item = createChatElement(id,chat);
-  history.appendChild(item);
+  history.appendChild(createChatElement(id,chat));
 
   if(index<3){
    recent.appendChild(createChatElement(id,chat));
@@ -693,7 +691,7 @@ function formatDate(timestamp){
  });
 }
 
-/* Создание чата */
+/* СОЗДАНИЕ ЧАТА */
 async function createChat(){
  if(!currentUser)return;
 
@@ -713,7 +711,7 @@ async function createChat(){
  }
 }
 
-/* Открытие чата */
+/* ОТКРЫТИЕ ЧАТА */
 function openExistingChat(id){
  if(!currentUser)return;
 
@@ -749,7 +747,7 @@ function openExistingChat(id){
  });
 }
 
-/* Отображение сообщений */
+/* ОТОБРАЖЕНИЕ СООБЩЕНИЙ */
 function renderMessages(data){
  const container = document.getElementById("messages");
  container.innerHTML = "";
@@ -784,31 +782,41 @@ function renderMessages(data){
  container.scrollTop = container.scrollHeight;
 }
 
-/* Отправка сообщения */
+/* ОТПРАВКА СООБЩЕНИЯ И ЗАПРОС К ИИ */
 async function sendMessage(){
- if(!currentUser || !activeChatId)return;
+ if(!currentUser || !activeChatId || sendingMessage)return;
 
  const field = document.getElementById("message");
- const text = field.value.trim();
  const notice = document.getElementById("chatNotice");
+ const sendButton = document.getElementById("sendButton");
+ const text = field.value.trim();
 
  if(!text)return;
 
- field.value = "";
- notice.textContent = "Сохраняю сообщение...";
+ if(!tg || !tg.initData){
+  notice.textContent = "Открой NEXAI через Telegram.";
+  return;
+ }
 
+ sendingMessage = true;
+ sendButton.disabled = true;
+ field.value = "";
+ notice.textContent = "NEXAI думает...";
+
+ const chatId = activeChatId;
  const chatRef = db.ref(
-  "users/" + currentUser.uid + "/chats/" + activeChatId
+  "users/" + currentUser.uid + "/chats/" + chatId
  );
 
  try{
+  // Сохраняем сообщение пользователя
   await chatRef.child("messages").push({
    sender:"user",
    text:text,
    createdAt:serverTime
   });
 
-  const chat = chatsCache[activeChatId] || {};
+  const chat = chatsCache[chatId] || {};
 
   const title = !chat.title || chat.title === "Новый диалог"
    ? text.slice(0,40)
@@ -821,16 +829,77 @@ async function sendMessage(){
 
   document.getElementById("currentChatTitle").textContent = title;
 
-  notice.textContent =
-   "Сообщение сохранено. Настоящие ответы ИИ подключим следующим этапом.";
+  // Получаем последние 12 сообщений для контекста
+  const snapshot = await chatRef
+   .child("messages")
+   .limitToLast(12)
+   .once("value");
+
+  const history = [];
+
+  snapshot.forEach(item=>{
+   const msg = item.val();
+
+   if(!msg || typeof msg.text !== "string")return;
+
+   if(msg.sender === "user"){
+    history.push({
+     role:"user",
+     content:msg.text
+    });
+   }else if(msg.sender === "ai"){
+    history.push({
+     role:"assistant",
+     content:msg.text
+    });
+   }
+  });
+
+  // Отправляем запрос на Cloudflare Worker
+  const response = await fetch(SERVER_URL + "/chat",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    initData:tg.initData,
+    messages:history
+   })
+  });
+
+  const result = await response.json();
+
+  if(!response.ok || !result.success || !result.answer){
+   throw new Error(result.error || "Не удалось получить ответ ИИ.");
+  }
+
+  // Сохраняем ответ ИИ
+  await chatRef.child("messages").push({
+   sender:"ai",
+   text:result.answer,
+   createdAt:serverTime
+  });
+
+  await chatRef.update({
+   updatedAt:serverTime
+  });
+
+  notice.textContent = "NEXAI готов продолжить общение.";
 
  }catch(error){
+  console.error("NEXAI AI error:",error);
+  notice.textContent = "Ошибка: " + error.message;
+
+  // Возвращаем текст в поле, если запрос не удался
   field.value = text;
-  notice.textContent = "Ошибка сохранения: " + error.message;
+
+ }finally{
+  sendingMessage = false;
+  sendButton.disabled = false;
  }
 }
 
-/* Enter отправляет сообщение */
+/* ENTER ДЛЯ ОТПРАВКИ */
 document.getElementById("message").addEventListener("keydown",event=>{
  if(event.key === "Enter" && !event.shiftKey){
   event.preventDefault();
@@ -838,7 +907,7 @@ document.getElementById("message").addEventListener("keydown",event=>{
  }
 });
 
-/* Запуск */
+/* ЗАПУСК */
 if(tg){
  tg.ready();
  tg.expand();
